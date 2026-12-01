@@ -4,8 +4,8 @@ public class Cpu extends Part {
     private String socket;
     @Override
     public String getDetails(){
-        return getName() + " | $"+ getPrice() + " | "+ getSocket() +" | W"
-                + getWatts();
+        return getName() + "| $"+ getPrice() + " | " + getSocket() +" | "
+                + getWatts() + "W";
 
 
     }
@@ -13,7 +13,7 @@ public class Cpu extends Part {
 
 
 
-    public Cpu(String name, double price, int watts, String socket ) {
+    public Cpu(String name, double price, String socket, int watts) {
         super(name, price);
         this.socket = socket;
         this.watts = watts;
