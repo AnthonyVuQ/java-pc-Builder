@@ -107,17 +107,25 @@ public class Main {
                         break;
 
                     }
-                        }
+                    case 6 : {
+                        System.out.println("You have the left the Pc Build plan \nHave a good day see you another time");
+                        running = false;
+                        break;
 
+                    }
+                    default : {
+                        System.out.println("Please enter a number 1-6");
+                        break;
 
+                    }
+                }
             } catch (InputMismatchException e) {
                 System.out.println("Enter numbers 1-6 only");
                 scanner.nextLine();
-
             }
 
             }
-
+        scanner.close();
         }
     public static Part pickPart(Scanner scanner, Catalog catalog, String type) {
         catalog.showPartsByType(type);

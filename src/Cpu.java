@@ -4,7 +4,7 @@ public class Cpu extends Part {
     private Socket socket;
     @Override
     public String getDetails(){
-        return getName() + "| $"+ getPrice() + " | " + getSocket() +" | "
+        return getName() + " | $"+ getPrice() + " | " + getSocket() +" | "
                 + getWatts() + "W";
 
 

@@ -25,12 +25,12 @@ public class Build {
             System.out.println("Sockets match [ PASS ]");
         }
         else{
-            System.out.println("Sockets do not match [ Fail ]");
+            System.out.println("Sockets do not match [ FAIL ]");
         }
 
 
         if(psuWatts()) {
-            System.out.println("There is enough watts [ Pass ]");
+            System.out.println("There is enough watts [ PASS ]");
 
         }
         else{
@@ -44,7 +44,7 @@ public class Build {
         System.out.println("Gpu: "+gpu.getDetails());
         System.out.println("Psu: "+psu.getDetails());
 
-        System.out.println("Total price is 4" +String.format("%.2f",totalPrice()));
+        System.out.println("Total price is $" +String.format("%.2f",totalPrice()));
         checkCompatibility();
 
 
