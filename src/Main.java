@@ -6,6 +6,8 @@ public class Main {
         Gpu gpu = new Gpu("RTX 4060 Ti", 699.99, 220);
 
         Build build = new Build(cpu,gpu,psu,motherboard);
+        Catalog catalog = new Catalog();
+        System.out.println(catalog.getPart("cpu2").getDetails());
 
 
 
