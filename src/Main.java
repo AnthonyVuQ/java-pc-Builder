@@ -5,6 +5,8 @@ public class Main {
         Cpu cpu = new Cpu("Ryzen 8000 ", 399.99,Socket.LGA1700, 105);
         Gpu gpu = new Gpu("RTX 4060 Ti", 699.99, 220);
 
+        Build build = new Build(cpu,gpu,psu,motherboard);
+
 
 
         System.out.println("==PC Build Planner==");
@@ -13,6 +15,7 @@ public class Main {
         System.out.println(psu.getDetails());
         System.out.println(cpu.getDetails());
         System.out.println(gpu.getDetails());
+        System.out.println(build.totalPrice());
 
 
 
