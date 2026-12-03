@@ -4,17 +4,14 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        Cpu chosenCpu = null;
+        Gpu chosenGpu = null;
+        Psu chosenPsu = null;
+        Motherboard chosenMotherBoard = null;
 
-        Motherboard motherboard = new Motherboard("Asr Rock", 499.99, Socket.AM5);
-        Psu psu = new Psu("ATX", 399.99, 800);
-        Cpu cpu = new Cpu("Ryzen 8000 ", 399.99, Socket.AM5, 105);
-        Gpu gpu = new Gpu("RTX 4060 Ti", 699.99, 220);
 
-        Build build = new Build(cpu, gpu, psu, motherboard);
         Catalog catalog = new Catalog();
         boolean running = true;
-        System.out.println(catalog.getPart("cpu2").getDetails());
-
 
         while (running == true) {
 
@@ -27,10 +24,6 @@ public class Main {
             System.out.println("6 Pick a Quit");
 
             int choice = 0;
-             Cpu chosenCpu = null;
-             Gpu chosenGpu = null;
-             Psu chosenPsu = null;
-             Motherboard chosenMotherBoard = null;
 
             try {
                 choice = scanner.nextInt();
@@ -91,6 +84,28 @@ public class Main {
                             System.out.println("That is not a MotherBoard");
                         }
                         break;
+                    }
+                    case 5:{
+
+
+                        if (chosenMotherBoard !=null && chosenCpu != null && chosenGpu != null && chosenPsu != null){
+                            Build build = new Build( chosenCpu,chosenGpu,chosenPsu,chosenMotherBoard);
+                            build.viewBuild();
+                        } if (chosenMotherBoard == null){
+                            System.out.println("You are missing a motherboard");
+                            ;
+                        } if (chosenCpu == null){
+                            System.out.println("You are missing a Cpu");
+                            ;
+                        } if (chosenGpu == null){
+                            System.out.println("You are missing a Gpu");
+                            ;
+                        } if (chosenPsu == null){
+                            System.out.println("You are missing a Psu");
+                            ;
+                        }
+                        break;
+
                     }
                         }
 

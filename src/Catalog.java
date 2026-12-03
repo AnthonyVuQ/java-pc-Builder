@@ -11,7 +11,7 @@ public class Catalog {
 
       parts.put("gpu1", new Gpu("GeForce RTX 4070 Super", 799.99, 220));
       parts.put("gpu2", new Gpu("ASRock Radeon rx 7800", 650.99,260));
-      parts.put("gpu3", new Gpu("GeForce RTX 4090 ", 2299.99 ,4500));
+      parts.put("gpu3", new Gpu("GeForce RTX 4090 ", 2299.99 ,450));
 
       parts.put("psu1", new Psu("MSI MAG A850", 199.99, 850));
       parts.put("psu2", new Psu("MSI MAG A650", 150.99 ,450));

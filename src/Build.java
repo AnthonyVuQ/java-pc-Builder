@@ -37,6 +37,19 @@ public class Build {
             System.out.println("Not enough watts [ FAIL ]");
         }
     }
+    public void viewBuild(){
+        System.out.println("====Your Build====");
+        System.out.println("MotherBoard: "+motherboard.getDetails());
+        System.out.println("Cpu: "+cpu.getDetails());
+        System.out.println("Gpu: "+gpu.getDetails());
+        System.out.println("Psu: "+psu.getDetails());
+
+        System.out.println("Total price is 4" +String.format("%.2f",totalPrice()));
+        checkCompatibility();
+
+
+
+    }
 
 }
 
