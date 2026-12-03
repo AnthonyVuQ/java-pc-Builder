@@ -13,4 +13,29 @@ public class Build {
     public double totalPrice(){
         return  cpu.getPrice() + gpu.getPrice() + psu.getPrice() + motherboard.getPrice();
     }
+    public boolean socketMatch(){
+        return cpu.getSocket() == motherboard.getSocket();
+    }
+    public boolean psuWatts() {
+       return psu.getWatts() >= (gpu.getWatts() + cpu.getWatts()) * 1.2;
+
+    }
+    public void checkCompatibility(){
+        if(socketMatch()){
+            System.out.println("Sockets match [ PASS ]");
+        }
+        else{
+            System.out.println("Sockets do not match [ Fail ]");
+        }
+
+
+        if(psuWatts()) {
+            System.out.println("There is enough watts [ Pass ]");
+
+        }
+        else{
+            System.out.println("Not enough watts [ FAIL ]");
+        }
+    }
 }
+
