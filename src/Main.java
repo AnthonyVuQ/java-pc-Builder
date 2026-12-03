@@ -28,42 +28,94 @@ public class Main {
 
             int choice = 0;
              Cpu chosenCpu = null;
+             Gpu chosenGpu = null;
+             Psu chosenPsu = null;
+             Motherboard chosenMotherBoard = null;
 
             try {
                 choice = scanner.nextInt();
                 switch (choice) {
                     case 1 :{
-                        System.out.println("select one of the given cpus");
 
-                        System.out.println("CPU1 " +catalog.getPart("cpu1").getDetails());
-                        System.out.println("CPU2 " +catalog.getPart("cpu2").getDetails());
-                        System.out.println("CPU3 " +catalog.getPart("cpu3").getDetails());
-                        System.out.println("Enter Cpu ID:");
-
-
-                        scanner.nextLine();
-                        String cpuId = scanner.nextLine();
-                        Part picked = catalog.getPart(cpuId.toLowerCase());
+                        Part picked = pickPart(scanner,catalog,"cpu");
 
                         if(picked == null){
-                            System.out.println("That Cpu is unavaliable");
+                            System.out.println("That Cpu is unavailable");
                         }else if (picked instanceof  Cpu) {
                             chosenCpu = (Cpu) picked;
                             System.out.println("You have chosen: " + chosenCpu.getDetails());
                         }
                             else {
-                                System.out.println("Thats not a Cpu");
+                                System.out.println("That is not a Cpu");
                             }
                             break;
                         }
+                    case 2 :{Part picked = pickPart(scanner,catalog,"gpu");
+
+                        if(picked == null){
+                            System.out.println("That gpu is unavailable");
+                        }else if (picked instanceof  Gpu) {
+                            chosenGpu = (Gpu) picked;
+                            System.out.println("You have chosen: " + chosenGpu.getDetails());
+                        }
+                        else {
+                            System.out.println("That is not a Gpu");
+                        }
+                        break;
+
+                    }
+                    case 3: {
+                        Part picked = pickPart(scanner,catalog,"psu");
+
+                        if(picked == null){
+                            System.out.println("That Psu is unavailable");
+                        }else if (picked instanceof  Psu) {
+                            chosenPsu = (Psu) picked;
+                            System.out.println("You have chosen: " + chosenPsu.getDetails());
+                        }
+                        else {
+                            System.out.println("That is not a Psu");
+                        }
+                        break;
+                    }
+                    case 4 : {
+                        Part picked = pickPart(scanner,catalog,"motherboard");
+
+                        if(picked == null){
+                            System.out.println("That motherBoard is unavailable");
+                        }else if (picked instanceof  Motherboard) {
+                            chosenMotherBoard = (Motherboard) picked;
+                            System.out.println("You have chosen: " + chosenMotherBoard.getDetails());
+                        }
+                        else {
+                            System.out.println("That is not a MotherBoard");
+                        }
+                        break;
+                    }
                         }
 
 
             } catch (InputMismatchException e) {
                 System.out.println("Enter numbers 1-6 only");
-                break;
+                scanner.nextLine();
 
             }
+
+            }
+
         }
+    public static Part pickPart(Scanner scanner, Catalog catalog, String type) {
+        catalog.showPartsByType(type);
+        System.out.println("Enter " + type + " ID:");
+        scanner.nextLine();
+        String id = scanner.nextLine();
+
+        return  catalog.getPart(id.toLowerCase());
     }
-}
+    }
+
+
+
+
+
+

@@ -26,10 +26,17 @@ public class Catalog {
     public Part getPart(String code){
       return parts.get(code);
     }
-    public void showParts(){
-      for(String name : parts.keySet()){
-          System.out.println(name + " | " + parts.get(name).getDetails());
-      }
+    public void showParts() {
+        for (String name : parts.keySet()) {
+            System.out.println(name + " | " + parts.get(name).getDetails());
+        }
+    }
+      public void showPartsByType(String type){
+          for (String name : parts.keySet()){
+              if(name.startsWith(type)){
+                  System.out.println(name + " | " + parts.get(name).getDetails());
+              }
+        }
     }
 
 }
