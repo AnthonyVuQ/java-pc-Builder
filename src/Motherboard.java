@@ -1,5 +1,5 @@
 public class Motherboard extends Part{
-    private String socket;
+    private Socket socket;
 
     @Override
     public String getDetails(){
@@ -8,7 +8,7 @@ public class Motherboard extends Part{
 
     }
 
-    public Motherboard(String name, double price,String socket){
+    public Motherboard(String name, double price,Socket socket){
 
         super(name, price);
 
@@ -16,7 +16,7 @@ public class Motherboard extends Part{
 
 
     }
-    public String getSocket(){
+    public Socket getSocket(){
         return socket;
     }
 
